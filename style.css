@@ -1,28 +1,18 @@
-
-/* =========================
-   RESET
-========================= */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #080b10;
-    color: #e6edf3;
-    line-height: 1.6;
-}
+/* =====================================================
+   CONTENTS
+   1. Variables          9.  Projects
+   2. Base               10. Experience
+   3. Navigation         11. CTF
+   4. Buttons            12. Certifications
+   5. Hero               13. Contact
+   6. Sections           14. Footer
+   7. About              15. Resume modal
+   8. Skills             16. Responsive
+===================================================== */
 
 
 /* =========================
-   VARIABLES
+   1. VARIABLES
 ========================= */
 
 :root {
@@ -37,7 +27,33 @@ body {
 
 
 /* =========================
-   NAVIGATION
+   2. BASE
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+body.resume-open {
+    overflow: hidden;
+}
+
+
+/* =========================
+   3. NAVIGATION
 ========================= */
 
 header {
@@ -52,12 +68,12 @@ header {
 
 .navbar {
     max-width: 1100px;
-    margin: auto;
     height: 70px;
+    margin: auto;
+    padding: 0 25px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 25px;
 }
 
 .logo {
@@ -99,7 +115,46 @@ header {
 
 
 /* =========================
-   HERO
+   4. BUTTONS
+========================= */
+
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background: var(--green);
+    color: #07100b;
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px);
+}
+
+.secondary-btn {
+    border: 1px solid var(--green);
+    color: var(--green);
+}
+
+.secondary-btn:hover {
+    background: rgba(0, 255, 136, 0.08);
+}
+
+.resume-btn {
+    background: transparent;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+/* =========================
+   5. HERO AND TERMINAL
 ========================= */
 
 .hero {
@@ -143,43 +198,6 @@ header {
     margin-top: 35px;
 }
 
-
-/* =========================
-   BUTTONS
-========================= */
-
-.btn {
-    display: inline-block;
-    padding: 12px 22px;
-    border-radius: 5px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.primary-btn {
-    background: var(--green);
-    color: #07100b;
-}
-
-.primary-btn:hover {
-    transform: translateY(-3px);
-}
-
-.secondary-btn {
-    border: 1px solid var(--green);
-    color: var(--green);
-}
-
-.secondary-btn:hover {
-    background: rgba(0, 255, 136, 0.08);
-}
-
-
-/* =========================
-   TERMINAL
-========================= */
-
 .terminal {
     background: #05070a;
     border: 1px solid var(--border);
@@ -190,11 +208,11 @@ header {
 
 .terminal-top {
     height: 35px;
+    padding-left: 15px;
     background: #11161d;
     display: flex;
     align-items: center;
     gap: 7px;
-    padding-left: 15px;
 }
 
 .terminal-top span {
@@ -205,10 +223,10 @@ header {
 }
 
 .terminal-body {
+    min-height: 260px;
     padding: 25px;
     font-family: monospace;
     font-size: 14px;
-    min-height: 260px;
 }
 
 .green {
@@ -241,7 +259,7 @@ header {
 
 
 /* =========================
-   SECTIONS
+   6. SECTIONS
 ========================= */
 
 .section {
@@ -276,7 +294,7 @@ header {
 
 
 /* =========================
-   ABOUT
+   7. ABOUT
 ========================= */
 
 .about-content {
@@ -293,13 +311,13 @@ header {
 .about-card {
     background: var(--card);
     border: 1px solid var(--border);
-    padding: 25px;
     border-radius: 8px;
+    padding: 25px;
 }
 
 .about-card h3 {
-    margin-bottom: 15px;
     color: var(--green);
+    margin-bottom: 15px;
 }
 
 .about-card ul {
@@ -318,7 +336,7 @@ header {
 
 
 /* =========================
-   SKILLS
+   8. SKILLS
 ========================= */
 
 .skills-grid {
@@ -353,15 +371,15 @@ header {
 .tags span {
     background: #121923;
     border: 1px solid var(--border);
+    border-radius: 4px;
     color: var(--muted);
     padding: 6px 10px;
-    border-radius: 4px;
     font-size: 13px;
 }
 
 
 /* =========================
-   PROJECTS
+   9. PROJECTS
 ========================= */
 
 .projects-grid {
@@ -379,8 +397,8 @@ header {
 }
 
 .project-card:hover {
-    transform: translateY(-6px);
     border-color: var(--green);
+    transform: translateY(-6px);
 }
 
 .project-number {
@@ -406,6 +424,7 @@ header {
     margin-bottom: 20px;
 }
 
+/* Also used by the CTF and certification links */
 .project-link {
     color: var(--green);
     text-decoration: none;
@@ -414,7 +433,192 @@ header {
 
 
 /* =========================
-   CTF
+   10. EXPERIENCE
+========================= */
+
+.experience-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding-left: 35px;
+}
+
+/* Vertical line */
+.experience-container::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 6px;
+    width: 2px;
+    background: linear-gradient(var(--green), var(--border));
+}
+
+.experience-card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px 30px;
+    transition: 0.3s;
+}
+
+.experience-card:hover {
+    border-color: var(--green);
+    transform: translateX(4px);
+}
+
+/* Dot on the line */
+.experience-card::before {
+    content: "";
+    position: absolute;
+    top: 34px;
+    left: -35px;
+    width: 14px;
+    height: 14px;
+    background: var(--background);
+    border: 2px solid var(--green);
+    border-radius: 50%;
+}
+
+.experience-date {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 4px 12px;
+    background: rgba(0, 255, 136, 0.08);
+    border: 1px solid rgba(0, 255, 136, 0.25);
+    border-radius: 20px;
+    color: var(--green);
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.experience-card h3 {
+    font-size: 20px;
+}
+
+.experience-card h4 {
+    color: var(--blue);
+    font-size: 15px;
+}
+
+.experience-type {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.experience-card ul {
+    list-style: none;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+
+.experience-card li {
+    position: relative;
+    padding: 4px 0 4px 20px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.experience-card li::before {
+    content: "▹";
+    position: absolute;
+    left: 0;
+    color: var(--green);
+}
+
+
+/* Bug crawling along the timeline */
+.timeline-bug {
+    position: absolute;
+    top: 0;
+    left: -9px;
+    z-index: 2;
+    width: 32px;
+    height: 32px;
+    background: none;
+    border: none;
+    cursor: crosshair;
+    transition: transform 0.3s ease-out;
+}
+
+.timeline-bug svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: var(--green);
+    stroke: var(--green);
+    stroke-width: 2;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 6px var(--green));
+    transition: transform 0.25s, opacity 0.25s;
+}
+
+.timeline-bug .bug-stripe {
+    stroke: var(--background);
+}
+
+.timeline-bug.down svg {
+    transform: rotate(180deg);
+}
+
+.timeline-bug.walking .bug-legs {
+    transform-origin: 16px 19px;
+    animation: crawl 0.2s infinite alternate;
+}
+
+.timeline-bug.patched {
+    pointer-events: none;
+}
+
+.timeline-bug.patched svg {
+    transform: scale(0.2);
+    opacity: 0;
+}
+
+.timeline-bug.patched::after {
+    content: "patched ✓";
+    position: absolute;
+    top: 6px;
+    left: 34px;
+    padding: 2px 8px;
+    background: var(--background);
+    border: 1px solid var(--green);
+    border-radius: 4px;
+    color: var(--green);
+    font-family: monospace;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+@keyframes crawl {
+    from {
+        transform: rotate(-7deg);
+    }
+
+    to {
+        transform: rotate(7deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .timeline-bug,
+    .timeline-bug svg {
+        transition: none;
+    }
+
+    .timeline-bug.walking .bug-legs {
+        animation: none;
+    }
+}
+
+
+/* =========================
+   11. CTF
 ========================= */
 
 .ctf-container {
@@ -461,18 +665,18 @@ header {
 
 
 /* =========================
-   CERTIFICATION
+   12. CERTIFICATIONS
 ========================= */
 
 .certification-card {
-    display: flex;
-    align-items: center;
-    gap: 20px;
+    max-width: 600px;
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 25px;
-    max-width: 600px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
 }
 
 .certificate-icon {
@@ -485,7 +689,7 @@ header {
 
 
 /* =========================
-   CONTACT
+   13. CONTACT
 ========================= */
 
 .contact-section {
@@ -513,13 +717,14 @@ header {
 
 .contact-buttons {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 15px;
 }
 
 
 /* =========================
-   FOOTER
+   14. FOOTER
 ========================= */
 
 footer {
@@ -532,89 +737,8 @@ footer {
 
 
 /* =========================
-   MOBILE
+   15. RESUME MODAL
 ========================= */
-
-@media (max-width: 800px) {
-
-    .menu-btn {
-        display: block;
-    }
-
-    .nav-links {
-        position: absolute;
-        top: 70px;
-        left: 0;
-        width: 100%;
-        background: #080b10;
-        display: none;
-        flex-direction: column;
-        padding: 25px;
-        border-bottom: 1px solid var(--border);
-    }
-
-    .nav-links.active {
-        display: flex;
-    }
-
-    .hero {
-        grid-template-columns: 1fr;
-        gap: 50px;
-    }
-
-    .about-content {
-        grid-template-columns: 1fr;
-    }
-
-    .skills-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .projects-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .ctf-item {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .ctf-item > .project-link {
-        align-self: flex-start;
-    }
-
-    .section-title::after {
-        width: 80px;
-    }
-}
-
-
-@media (max-width: 500px) {
-
-    .hero {
-        padding-top: 110px;
-    }
-
-    .hero-buttons {
-        flex-direction: column;
-    }
-
-    .hero-buttons .btn {
-        text-align: center;
-    }
-
-    .terminal-body {
-        font-size: 12px;
-    }
-}
-
-/* ================= RESUME VIEWER MODAL ================= */
-
-.resume-btn {
-    background: transparent;
-    font: inherit;
-    cursor: pointer;
-}
 
 .resume-modal {
     display: none;
@@ -663,13 +787,13 @@ footer {
 }
 
 .resume-close {
+    width: 42px;
+    height: 42px;
     background: transparent;
     color: var(--text);
     border: 1px solid var(--border);
     border-radius: 5px;
     font-size: 28px;
-    width: 42px;
-    height: 42px;
     cursor: pointer;
 }
 
@@ -685,11 +809,60 @@ footer {
     background: #fff;
 }
 
-body.resume-open {
-    overflow: hidden;
+
+/* =========================
+   16. RESPONSIVE
+========================= */
+
+@media (max-width: 800px) {
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        padding: 25px;
+        background: var(--background);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .about-content,
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ctf-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ctf-item > .project-link {
+        align-self: flex-start;
+    }
+
+    .section-title::after {
+        width: 80px;
+    }
 }
 
 @media (max-width: 600px) {
+
     .resume-modal {
         padding: 8px;
     }
@@ -710,9 +883,23 @@ body.resume-open {
     .resume-actions {
         gap: 8px;
     }
+}
 
-    .resume-actions .btn {
-        padding: 10px 12px;
-        font-size: 13px;
+@media (max-width: 500px) {
+
+    .hero {
+        padding-top: 110px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        text-align: center;
+    }
+
+    .terminal-body {
+        font-size: 12px;
     }
 }
